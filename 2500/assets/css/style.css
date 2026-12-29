@@ -1,0 +1,152 @@
+:root {
+    /* Brand Colors */
+    --color-bg: #101014;
+    --color-surface: #1B191F;
+    --color-card: #242128;
+    --color-burgundy: #701F32;
+    --color-wine: #491321;
+    --color-gold: #C9A96E;
+
+    /* Text Colors */
+    --color-text: #F5F0E8;
+    --color-muted: #A49BA0;
+    --color-border: #39333B;
+
+    /* Status Colors */
+    --color-success: #4CAF80;
+    --color-warning: #D9A441;
+    --color-danger: #D45B65;
+
+    /* Typography */
+    --font-ar: 'Cairo', sans-serif;
+    --font-en: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
+
+    /* Effects */
+    --shadow-card: 0 8px 30px rgba(0,0,0,.25);
+    --shadow-gold: 0 0 20px rgba(201,169,110,.12);
+
+    /* Transitions */
+    --transition: .3s ease;
+
+    /* Layout */
+    --container-width: 1200px;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-en);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+body:lang(ar) {
+    font-family: var(--font-ar);
+}
+
+[lang="ar"] {
+    font-family: var(--font-ar);
+}
+
+[lang="en"] {
+    font-family: var(--font-en);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.3;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* CONTAINER */
+
+.container {
+    width: min(92%, var(--container-width));
+    margin-inline: auto;
+}
+
+/* SECTION */
+
+.section {
+    padding-block: var(--space-2xl);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+}
+
+.section-subtitle {
+    color: var(--color-muted);
+    margin-bottom: var(--space-xl);
+}
+
+/* GOLD ACCENT */
+
+.gold-text {
+    color: var(--color-gold);
+}
+
+.gold-line {
+    width: 65px;
+    height: 3px;
+    background: var(--color-gold);
+    margin-block: 14px 24px;
+    border-radius: var(--radius-full);
+}
+
+/* SELECTION */
+
+::selection {
+    background: var(--color-burgundy);
+    color: white;
+}

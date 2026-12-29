@@ -1,0 +1,41 @@
+
+@media (max-width: 900px) {
+    .container {
+        width: 94%;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-inner {
+        flex-wrap: wrap;
+        padding-block: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        font-size: .9rem;
+    }
+
+    .section {
+        padding-block: 40px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        padding: 10px 17px;
+    }
+}
