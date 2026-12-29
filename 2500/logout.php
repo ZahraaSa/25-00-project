@@ -1,3 +1,9 @@
+<?php
+session_start();
+session_destroy(); 
+header("Location: login.php"); 
+exit();
+?> 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
