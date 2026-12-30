@@ -2,7 +2,6 @@
 <?php
 session_start();
 ?>
-<?php include 'includes/header.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -255,7 +254,6 @@ session_start();
     <!-- 
          SLIDER JAVASCRIPT
      -->
-<?php include 'includes/footer.php'; ?>
 <script src="assets/js/homepage.js"></script>
 
 </body>
