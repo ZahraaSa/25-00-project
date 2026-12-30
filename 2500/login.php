@@ -134,7 +134,8 @@ $conn->close();
 
 
     <?php if (!empty($error_message)): ?>
-        <p style="color:red;"><?php echo $error_message; ?>
+        <p style="color:red;">
+             <?= htmlspecialchars($error_message) ?>
     </p>
     <?php endif; ?>
 </body>
