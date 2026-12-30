@@ -3,9 +3,9 @@ session_start();
 
 if (isset($_SESSION['user_id'])) {
     if (($_SESSION['role'] ?? '') === 'admin') {
-        header("Location: /2500/admin/dashboard.php");
+        header("Location: admin/dashboard.php");
     } else {
-        header("Location: /2500/index.php");
+        header("Location: index.php");
     }
     exit();
 }
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         form {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 20px;
         }
 
         input[type="text"],
@@ -126,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="login-page">
 
-    <h1 style="color: var(--color-gold); padding-left: 70px;">Login</h1>
+    <h1 style="color: var(--color-gold); padding-left: 70px; padding-bottom: 20px;">Login</h1>
 
     <form method="post" action="">
         <input type="text" name="username" placeholder="Name" autocomplete="username" required>
