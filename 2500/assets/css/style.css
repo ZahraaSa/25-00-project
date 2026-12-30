@@ -18,9 +18,9 @@
     --color-danger: #D45B65;
 
     /* Typography */
-    --font-ar: 'Cairo', sans-serif;
+    --font-ar: 'Amiri', sans-serif;
     --font-en: 'Inter', sans-serif;
-    --font-display: 'Playfair Display', serif;
+    --font-display: 'Playfair Display', 'Amiri' ,serif;
 
     /* Spacing */
     --space-xs: 4px;
