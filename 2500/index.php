@@ -21,10 +21,13 @@ session_start();
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/homepage.css">
+    <link rel="stylesheet" href="assets/css/site-layout.css">
     
 </head>
 
 <body>
+
+    <?php include __DIR__ . '/includes/header.php'; ?>
 
     <!-- 
          HERO SLIDER
@@ -251,6 +254,8 @@ session_start();
      -->
 
     
+    <?php include __DIR__ . '/includes/footer.php'; ?>
+
     <!-- 
          SLIDER JAVASCRIPT
      -->
