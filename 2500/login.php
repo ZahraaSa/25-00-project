@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     
    $stmt = $conn->prepare($sql);
-   $stmt->bind_param("s", $login_name);
+   $stmt->bind_param("s", $login_user);
     $stmt->execute();
 
     $result = $stmt->get_result();
@@ -51,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (password_verify($pass_input, $row['password'])) {
             session_regenerate_id(true);
             $_SESSION['user_id'] = $row['id'];
-            $_SESSION['username'] = $row['username'];
+            $_SESSION['name'] = $row['name'];
             $_SESSION['role']     = $row['role'] ?? 'user';
 
             if ($_SESSION['role'] === 'admin') {
@@ -60,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 header("Location: /2500/index.php");
             }
             exit();
+
         } else {
             $error_message = "Invalid password";
         }
