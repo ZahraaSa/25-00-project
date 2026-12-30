@@ -62,10 +62,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             exit();
 
         } else {
-            $error_message = "Invalid password";
+            $error_message = "Invalid username or password ";
         }
     } else {
-        $error_message = "No user found with that username";
+        $error_message = "Invalid username or password";
     }
 }
 
@@ -94,7 +94,13 @@ $conn->close();
             padding-left: var(--space-2xl);
             height: 100vh;
         }
-   
+        body.login-page h1,
+body.login-page form,
+body.login-page a,
+body.login-page p {
+    position: relative;
+    z-index: 2;
+}
 .login-man {
     position: fixed;
     bottom: 0;
@@ -103,6 +109,7 @@ $conn->close();
     height: 75vh;          /* حجم متناسق مع الشاشة */
     width: auto;           /* يحافظ على أبعاد الصورة بدون مطّ */
     pointer-events: none;  /* يمنع حواف الصورة الشفافة من حجب الكبس عالفورم */
+    z-index: 1;
 }
         form {
             display: flex;
@@ -133,7 +140,7 @@ $conn->close();
 </head>
 <body class="login-page">
     
-    <h1>25:00 — Login</h1>
+    <h1 style="color: var(--color-gold);padding-left: 70px;">Login</h1>
     <br>
 
     <form method="post" action="">
@@ -153,7 +160,7 @@ $conn->close();
 
 
     <?php if (!empty($error_message)): ?>
-        <p style="color:red;">
+        <p style="color:var(--color-danger);">
              <?= htmlspecialchars($error_message) ?>
     </p>
     <?php endif; ?>
