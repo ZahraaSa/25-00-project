@@ -267,33 +267,12 @@
             filter: brightness(.8);
         }
 
-        /* 
-           CONTACT
-         */
 
-        .contact-section {
-            padding: 90px 0;
-            background: var(--color-surface);
-        }
-
-        .contact-content {
-            text-align: center;
-        }
-
-        .contact-content h2 {
-            font-family: var(--font-display);
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .contact-content p {
-            color: var(--color-muted);
-            margin-bottom: 25px;
-        }
-
+        
         /* 
            RESPONSIVE
         */
+
 
         @media (max-width: 768px) {
 
@@ -343,3 +322,4 @@
                 right: 10px;
             }
         }
+        

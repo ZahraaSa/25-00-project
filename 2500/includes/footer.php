@@ -6,7 +6,7 @@
             <div>
                 <h2 class="logo">25:00</h2>
                 <p class="card-description">
-                    Your Private Cinema Experience.
+                    beyond the ordinary
                 </p>
             </div>
 
@@ -19,8 +19,15 @@
 
             <div>
                 <h3 class="footer-title">Contact</h3>
-                <p>Email: info@example.com</p>
-                <p>Damascus, Syria</p>
+    
+                <p>
+    
+                Email us at <a href="mailto:zahorty.1@gmail.com"> zahorty.1@gmail.com</a>
+<br>
+                call us at <a href="tel:+963-944-123456"> +963 944 123 456 </a>
+<br>
+                Damascus, Syria
+
             </div>
 
         </div>
@@ -31,3 +38,6 @@
 
     </div>
 </footer>
+
+
+            

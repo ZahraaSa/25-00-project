@@ -27,8 +27,8 @@
     --space-sm: 8px;
     --space-md: 16px;
     --space-lg: 24px;
-    --space-xl: 40px;
-    --space-2xl: 64px;
+    --space-xl: 164px;
+    --space-2xl: 256px;
 
     /* Radius */
     --radius-sm: 6px;
@@ -129,6 +129,52 @@ ul {
     color: var(--color-muted);
     margin-bottom: var(--space-xl);
 }
+
+
+  /* Footer Styles  */
+
+    .footer {
+        width: 100%;
+        background-color: var(--color-burgundy, #b02d2d);
+        color: var(--color-gold);
+        padding: 40px 0;
+    }
+
+    .footer .container {
+        max-width: 1200px;
+        margin: 0 auto; 
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        background-color: transparent;
+    }
+
+    .footer .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 100px;
+    }
+    .footer-bottom {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 9px;
+        color: var(--color-gold);
+    }
+
+    /* link styles */
+    a:link {
+        color: #fff;
+        text-decoration: none;
+    }
+    a:active {
+        color: var(--color-burgundy);
+    }
+    a:hover {
+        color: var(--color-wine);
+    }
+    a:visited {
+        color: var(--color-muted);
+    }
 
 /* GOLD ACCENT */
 
