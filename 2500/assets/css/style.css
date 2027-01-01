@@ -131,36 +131,6 @@ ul {
 }
 
 
-  /* Footer Styles  */
-
-    .footer {
-        width: 100%;
-        background-color: var(--color-burgundy, #b02d2d);
-        color: var(--color-gold);
-        padding: 40px 0;
-    }
-
-    .footer .container {
-        max-width: 1200px;
-        margin: 0 auto; 
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        background-color: transparent;
-    }
-
-    .footer .footer-content {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 100px;
-    }
-    .footer-bottom {
-        text-align: center;
-        margin-top: 50px;
-        font-size: 9px;
-        color: var(--color-gold);
-    }
-
     /* link styles */
     a:link {
         color: #fff;
