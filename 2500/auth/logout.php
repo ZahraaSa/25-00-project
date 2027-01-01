@@ -1,15 +1,22 @@
 <?php
 session_start();
-session_destroy(); 
-header("Location: login.php"); 
-exit();
-?> 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+$_SESSION = [];
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+if (ini_get('session.use_cookies')) {
+    $params = session_get_cookie_params();
+    setcookie(
+        session_name(),
+        '',
+        time() - 42000,
+        $params['path'],
+        $params['domain'],
+        $params['secure'],
+        $params['httponly']
+    );
+}
 
-<link rel="stylesheet" href="/25-00/assets/css/style.css">
-<link rel="stylesheet" href="/25-00/assets/css/components.css">
-<link rel="stylesheet" href="/25-00/assets/css/responsive.css">
+session_destroy();
+
+header('Location: login.php');
+exit;
