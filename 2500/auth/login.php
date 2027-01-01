@@ -13,6 +13,7 @@ if (isset($_SESSION['user_id'])) {
 require_once __DIR__ . '/../config/database.php';
 
 $error_message = '';
+$success_message = isset($_GET['deleted']) ? 'Your account has been deleted successfully.' : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $login_name = trim($_POST['username'] ?? '');
@@ -142,6 +143,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <a href="../signup.php">Sign up</a>
+
+    <?php if ($success_message !== ''): ?>
+        <p style="color: #4CAF80;">
+            <?= htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8') ?>
+        </p>
+    <?php endif; ?>
 
     <?php if ($error_message !== ''): ?>
         <p style="color: var(--color-danger);">
