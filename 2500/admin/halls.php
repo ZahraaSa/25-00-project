@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
-    header('Location: ../login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 require_once __DIR__ . '/../config/database.php';
@@ -34,7 +34,7 @@ $halls = $pdo->query("SELECT id, name, description, capacity, private_price, ima
 <body>
 <header class="top"><div class="container nav">
     <a class="logo" href="dashboard.php">25:00</a>
-    <nav class="nav"><a href="dashboard.php">Dashboard</a><a href="halls.php">Halls</a><a href="bookings.php">Bookings</a><a href="../index.php">Website</a><a href="../logout.php">Logout</a></nav>
+    <nav class="nav"><a href="dashboard.php">Dashboard</a><a href="halls.php">Halls</a><a href="bookings.php">Bookings</a><a href="../index.php">Website</a><a href="../auth/logout.php">Logout</a></nav>
 </div></header>
 <main class="container page">
     <div class="heading"><div><h1>Manage Halls</h1><p class="muted">Add, edit or remove halls.</p></div><a class="btn" href="add-hall.php">+ Add Hall</a></div>
