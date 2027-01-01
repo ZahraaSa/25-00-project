@@ -3,7 +3,7 @@ session_start();
 
 // Protect the admin page.
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
-    header('Location: ../login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
@@ -132,7 +132,7 @@ $recentBookings = $pdo->query($sql)->fetchAll();
             <a href="halls.php">Halls</a>
             <a href="bookings.php">Bookings</a>
             <a href="../index.php">View Website</a>
-            <a href="../logout.php">Logout</a>
+            <a href="../auth/logout.php">Logout</a>
         </nav>
     </div>
 </header>
