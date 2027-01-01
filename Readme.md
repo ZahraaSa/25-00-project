@@ -46,3 +46,29 @@ A full-stack web application built with **PHP**, **MySQL**, **HTML5**, **CSS3**,
 ├── products.php            # Halls / listings page
 ├── details.php             # Single item details page
 └── signup.php              # User registration page
+
+## Installation & Setup (Local / XAMPP)
+
+1. **Clone the repository** into your XAMPP `htdocs` directory:
+   ```bash
+   git clone [https://github.com/ZahraaSa/25-00-project.git](https://github.com/ZahraaSa/25-00-project.git)
+   ```
+
+2. **Start Apache & MySQL** from the XAMPP Control Panel.
+
+3. **Configure the Database:**
+   - Open `phpMyAdmin` (`http://localhost/phpmyadmin`).
+   - Create a new database (e.g., `2500_db`) and import the `.sql` file.
+   - Update your database credentials in `2500/config/database.php` if needed.
+
+4. **Run the Project:**
+   - Open your browser and navigate to:
+     ```text
+     http://localhost/25-00-project/2500/
+     ```
+
+---
+
+## Author
+
+- **Zahraa** — [GitHub Profile](https://github.com/ZahraaSa)
