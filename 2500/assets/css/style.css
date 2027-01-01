@@ -142,9 +142,7 @@ ul {
     a:hover {
         color: var(--color-wine);
     }
-    a:visited {
-        color: var(--color-muted);
-    }
+   
 
 /* GOLD ACCENT */
 
