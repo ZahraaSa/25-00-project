@@ -19,8 +19,7 @@ if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'user' && empty
                 <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                     <a class="nav-button" href="admin/dashboard.php">Dashboard</a>
                 <?php else: ?>
-                    <form method="post" action="auth/delete-account.php"
-                          onsubmit="return confirm('Are you sure you want to permanently delete your account? This action cannot be undone.');"
+                    <form id="deleteAccountForm" method="post" action="auth/delete-account.php"
                           style="display:inline;">
                         <input type="hidden" name="csrf_token"
                                value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
@@ -37,3 +36,4 @@ if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'user' && empty
         </div>
     </div>
 </header>
+<script src="assets/js/account.js" defer></script>
