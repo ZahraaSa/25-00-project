@@ -8,6 +8,7 @@ $activePage = $activePage ?? '';
             <a href="dashboard.php" <?= $activePage === 'dashboard' ? 'aria-current="page"' : '' ?>>Dashboard</a>
             <a href="halls.php" <?= $activePage === 'halls' ? 'aria-current="page"' : '' ?>>Halls</a>
             <a href="bookings.php" <?= $activePage === 'bookings' ? 'aria-current="page"' : '' ?>>Bookings</a>
+            <a href="news.php" <?= $activePage === 'news' ? 'aria-current="page"' : '' ?>>News</a>
         </nav>
         <div class="nav-account admin-account">
             <a class="nav-button" href="../index.php">View Website</a>
