@@ -140,7 +140,7 @@
          */
 
         .about-section {
-            padding: 100px 0;
+            padding: 100px 100px;
             background: var(--color-bg);
         }
 
@@ -151,13 +151,6 @@
             align-items: center;
         }
 
-        .about-image img {
-            width: 100%;
-            height: 420px;
-            object-fit: cover;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--color-border);
-        }
 
         .section-label {
             color: var(--color-gold);
