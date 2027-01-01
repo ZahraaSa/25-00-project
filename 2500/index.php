@@ -23,7 +23,7 @@ $newsItems = $pdo->query(
     <link rel="stylesheet" href="assets/css/site-layout.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-<body>
+<body class="homepage-page">
     <?php require __DIR__ . '/includes/header.php'; ?>
 
     <main>
