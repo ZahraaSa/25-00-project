@@ -53,7 +53,7 @@ $recentBookings = $pdo->query($sql)->fetchAll();
             font: 700 28px 'Playfair Display', serif;
         }
         .header-links { display: flex; align-items: center; gap: 18px; }
-        .header-links a:hover { color: var(--color-gold); }
+    
         .page { padding-top: 35px; padding-bottom: 50px; }
         .welcome {
             display: flex;
