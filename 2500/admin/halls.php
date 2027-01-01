@@ -54,7 +54,7 @@ $siteBase = '../';
                                 <td>
                                     <div class="admin-actions">
                                         <a href="edit-hall.php?id=<?= (int) $hall['id'] ?>">Edit</a>
-                                        <form method="post" action="delete-hall.php" onsubmit="return confirm('Delete this hall?');">
+                                        <form method="post" action="delete-hall.php" class="delete-hall-form">
                                             <input type="hidden" name="id" value="<?= (int) $hall['id'] ?>">
                                             <button class="admin-button-danger" type="submit">Delete</button>
                                         </form>
@@ -72,5 +72,6 @@ $siteBase = '../';
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
+<script src="../assets/js/admin.js" defer></script>
 </body>
 </html>
