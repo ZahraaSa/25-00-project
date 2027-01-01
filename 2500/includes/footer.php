@@ -3,7 +3,7 @@
         <div class="footer-brand">
             <a href="index.php" class="site-logo">25:00</a>
             <p>Beyond the Ordinary Hour.</p>
-            <p class="footer-ar" lang="ar" dir="rtl">ساعة إضافية، وتجربة سينمائية مختلفة.</p>
+    
         </div>
         <div class="footer-links">
             <h3>Quick Links</h3>
