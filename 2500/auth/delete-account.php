@@ -1,9 +1,14 @@
-
 <?php
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
+    exit();
+}
+
+// Only regular users can delete their own accounts.
+if (($_SESSION['role'] ?? '') !== 'user') {
+    header("Location: ../index.php");
     exit();
 }
 
@@ -14,32 +19,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $userId = $_SESSION['user_id'];
 
     try {
-        $conn->beginTransaction();
+        $pdo->beginTransaction();
 
-        // Delete user's bookings
+        // Delete the user's bookings first.
         $sql = "DELETE FROM bookings WHERE user_id = ?";
-        $stmt = $conn->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute([$userId]);
 
-        // Delete user account
+        // Delete the user's account.
         $sql = "DELETE FROM users WHERE id = ? AND role = 'user'";
-        $stmt = $conn->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute([$userId]);
 
         if ($stmt->rowCount() > 0) {
-            $conn->commit();
+            $pdo->commit();
 
+            session_unset();
             session_destroy();
 
             header("Location: login.php?deleted=1");
             exit();
         }
 
-        $conn->rollBack();
+        $pdo->rollBack();
         echo "Account could not be deleted.";
 
     } catch (PDOException $e) {
-        $conn->rollBack();
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        error_log($e->getMessage());
         echo "Error deleting account.";
     }
 }
