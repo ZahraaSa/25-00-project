@@ -144,12 +144,11 @@
             background: var(--color-bg);
         }
 
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
+       .about-content {
+         display: grid;
+          grid-template-columns: 1fr;
+       align-items: center;
+}
 
 
         .section-label {
