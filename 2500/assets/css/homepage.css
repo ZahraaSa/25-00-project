@@ -1,4 +1,4 @@
-   .hero {
+.hero {
             position: relative;
             width: 100%;
             height: 90vh;
@@ -259,60 +259,3 @@
             transform: scale(1.03);
             filter: brightness(.8);
         }
-
-
-        
-        /* 
-           RESPONSIVE
-        */
-
-
-        @media (max-width: 768px) {
-
-            .hero {
-                height: 75vh;
-            }
-
-            .slide-content {
-                left: 7%;
-                right: 7%;
-                bottom: 15%;
-            }
-
-            .slide-content h1 {
-                font-size: 42px;
-            }
-
-            .slide-content p {
-                font-size: 14px;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .about-text h2,
-            .section-heading h2 {
-                font-size: 32px;
-            }
-
-            .news-grid,
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .slider-arrow {
-                width: 38px;
-                height: 38px;
-            }
-
-            .prev {
-                left: 10px;
-            }
-
-            .next {
-                right: 10px;
-            }
-        }
-        
