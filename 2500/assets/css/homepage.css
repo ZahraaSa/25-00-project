@@ -110,30 +110,6 @@
             right: 30px;
         }
 
-        .slider-dots {
-            position: absolute;
-            z-index: 5;
-            bottom: 35px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-        }
-
-        .dot {
-            width: 9px;
-            height: 9px;
-            border: none;
-            border-radius: 50%;
-            background: rgba(255,255,255,.5);
-            cursor: pointer;
-        }
-
-        .dot.active {
-            background: var(--color-gold);
-            width: 25px;
-            border-radius: 10px;
-        }
 
         /* 
            ABOUT SECTION
@@ -143,13 +119,6 @@
             padding: 100px 100px;
             background: var(--color-bg);
         }
-
-       .about-content {
-         display: grid;
-          grid-template-columns: 1fr;
-       align-items: center;
-}
-
 
         .section-label {
             color: var(--color-gold);
@@ -169,6 +138,7 @@
             margin-bottom: 20px;
             line-height: 1.9;
         }
+        
 
         /* 
            NEWS SECTION
