@@ -7,6 +7,7 @@ $newsItems = $pdo->query(
     'SELECT title, content, image FROM news ORDER BY created_at DESC LIMIT 3'
 )->fetchAll();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +28,8 @@ $newsItems = $pdo->query(
     <?php require __DIR__ . '/includes/header.php'; ?>
 
     <main>
-        <section class="hero" aria-label="Featured cinema experiences">
+        <section class="hero">
+
             <div class="slide active" style="background-image: url('assets/images/hero-1.jpeg');">
                 <div class="slide-content">
                     <div class="slide-subtitle">Beyond the Ordinary</div>
@@ -54,29 +56,32 @@ $newsItems = $pdo->query(
 
             <button class="slider-arrow prev" id="prevBtn" type="button" aria-label="Previous slide">&#10094;</button>
             <button class="slider-arrow next" id="nextBtn" type="button" aria-label="Next slide">&#10095;</button>
-            <div class="slider-dots" id="sliderDots" aria-label="Choose a slide"></div>
+
+
         </section>
 
         <section class="about-section" id="about">
-            <div class="container about-content">
+            
                 <div class="about-text">
                     <div class="section-label">The Story Behind the Extra Hour</div>
                     <h2>An Extra Hour. <span class="gold-text">A Different World.</span></h2>
                     <p>
-                        We named it 25:00 because the best nights never fit into an ordinary schedule.
-                        Built for those who want more than a seat in a crowded theater, 25:00 reimagines
-                        cinema as a private, intimate escape. From the moment you step inside, every
-                        detail revolves around you—the movie on the screen, the tone of the lights,
-                        the playlist before the opening scene, and the snacks delivered quietly to your seat.
-                        It isn’t just about watching a film; it’s about owning the moment.
+                        We named it <span class= "gold-text">25:00</span>  because the best nights never fit into an ordinary schedule.<br>
+                        Built for those who want more than a seat in a crowded theater<br> 
+                        <span class= "gold-text">25:00</span>  reimagines cinema as a private, intimate escape. 
+                        <br><br>From the moment you step inside, every
+                        detail revolves around you <br>The movie on the screen <br>The tone of the lights<br>
+                        The playlist before the opening scene<br> The snacks delivered quietly to your seat.<br><br>
+                      <span class="wine-text"> It isn’t just about watching a film; it’s about owning the moment.</span>
                     </p>
                     <a href="products.php" class="hero-btn">Explore Our Halls</a>
                 </div>
-            </div>
+          
         </section>
 
         <section class="news-section" id="news">
             <div class="container">
+
                 <div class="section-heading">
                     <div class="section-label">What's New</div>
                     <h2>Latest <span class="gold-text">News</span></h2>
@@ -107,8 +112,9 @@ $newsItems = $pdo->query(
 
         <section class="gallery-section" id="gallery">
             <div class="container">
+
                 <div class="section-heading">
-                    <div class="section-label">Our Atmosphere</div>
+                    <p class="section-label">Our Atmosphere</p>
                     <h2>Experience <span class="gold-text">25:00</span></h2>
                     <p>A glimpse into our cinematic world.</p>
                 </div>
