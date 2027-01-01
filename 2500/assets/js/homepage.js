@@ -1,59 +1,47 @@
-(() => {
-    const slides = document.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('sliderDots');
-    const prevButton = document.getElementById('prevBtn');
-    const nextButton = document.getElementById('nextBtn');
+let slides = document.querySelectorAll('.slide');
+let prevButton = document.getElementById('prevBtn');
+let nextButton = document.getElementById('nextBtn');
 
-    if (!slides.length || !dotsContainer || !prevButton || !nextButton) {
-        return;
+let currentSlide = 0;
+let sliderInterval;
+
+function showSlide(index) {
+    
+    if (index >= slides.length) {
+        currentSlide = 0;
+    } else if (index < 0) {
+        currentSlide = slides.length - 1;
+    } else {
+        currentSlide = index;
     }
 
-    let currentSlide = 0;
-    let sliderInterval;
-
-    const dots = Array.from(slides, (_, index) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'dot';
-        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-        dot.addEventListener('click', () => {
-            showSlide(index);
-            restartSlider();
-        });
-        dotsContainer.appendChild(dot);
-        return dot;
-    });
-
-    function showSlide(index) {
-        currentSlide = (index + slides.length) % slides.length;
-
-        slides.forEach((slide, slideIndex) => {
-            const isActive = slideIndex === currentSlide;
-            slide.classList.toggle('active', isActive);
-            dots[slideIndex].classList.toggle('active', isActive);
-            dots[slideIndex].setAttribute('aria-current', isActive ? 'true' : 'false');
-        });
+  
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
     }
 
-    function nextSlide() {
-        showSlide(currentSlide + 1);
-    }
+   
+    slides[currentSlide].classList.add('active');
+}
 
-    function restartSlider() {
-        window.clearInterval(sliderInterval);
-        sliderInterval = window.setInterval(nextSlide, 5000);
-    }
+function nextSlide() {
+    showSlide(currentSlide + 1);
+}
 
-    nextButton.addEventListener('click', () => {
-        nextSlide();
-        restartSlider();
-    });
+function restartSlider() {
+    window.clearInterval(sliderInterval);
+    sliderInterval = window.setInterval(nextSlide, 5000);
+}
 
-    prevButton.addEventListener('click', () => {
-        showSlide(currentSlide - 1);
-        restartSlider();
-    });
-
-    showSlide(0);
+nextButton.addEventListener('click', () => {
+    nextSlide();
     restartSlider();
-})();
+});
+
+prevButton.addEventListener('click', () => {
+    showSlide(currentSlide - 1);
+    restartSlider();
+});
+
+showSlide(0);
+restartSlider();
