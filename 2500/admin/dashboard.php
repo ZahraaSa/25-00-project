@@ -129,6 +129,8 @@ $recentBookings = $pdo->query($sql)->fetchAll();
         <a href="dashboard.php" class="logo">25:00</a>
         <nav class="header-links">
             <a href="dashboard.php">Dashboard</a>
+            <a href="halls.php">Halls</a>
+            <a href="bookings.php">Bookings</a>
             <a href="../index.php">View Website</a>
             <a href="../logout.php">Logout</a>
         </nav>
