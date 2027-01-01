@@ -14,9 +14,9 @@
                 <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                     <a class="nav-button" href="admin/dashboard.php">Dashboard</a>
                 <?php endif; ?>
-                <a class="nav-button" href="logout.php">Logout</a>
+                <a class="nav-button" href="auth/logout.php">Logout</a>
             <?php else: ?>
-                <a class="nav-button" href="login.php">Login</a>
+                <a class="nav-button" href="auth/login.php">Login</a>
             <?php endif; ?>
         </div>
     </div>
