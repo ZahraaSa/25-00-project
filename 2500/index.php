@@ -109,14 +109,12 @@ session_start();
 
         <div class="container about-content">
 
-            <div class="about-image">
-                <img src="assets/images/about-cinema.jpg"
-                     alt="Luxury private cinema">
+
             </div>
 
             <div class="about-text">
 
-                <div class="section-label">Discover 25:00</div>
+                <div class="section-label">The Story Behind the Extra Hour</div>
 
                 <h2>
                     An Extra Hour.
@@ -124,14 +122,16 @@ session_start();
                 </h2>
 
                 <p>
-                    At 25:00, cinema becomes more than watching a movie.
-                    It becomes a private experience designed around you.
+                    We named it 25:00 because the best nights never fit into an ordinary schedule. <br>
+                    Built for those who want more than a seat in a crowded theater
+                    <br>
+                    25:00 reimagines cinema as a private, intimate escape. 
+                    <br>
+                    From the moment you step inside, every detail revolves around you—the movie on the screen, <br>
+                    the tone of the lights, the playlist before the opening scene, and the snacks delivered quietly to your seat.<br>
+                    It isn’t just about watching a film; it’s about owning the moment.
                 </p>
 
-                <p lang="ar" dir="rtl">
-                    في 25:00، كل لحظة إلها طابعها الخاص.
-                    عيش تجربة سينمائية مختلفة، ضمن أجواء من الراحة والفخامة.
-                </p>
 
                 <a href="products.php" class="hero-btn">
                     Explore Our Halls
