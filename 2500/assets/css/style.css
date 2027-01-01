@@ -3,7 +3,7 @@
     --color-bg: #101014;
     --color-surface: #1B191F;
     --color-card: #242128;
-    --color-burgundy: #701F32;
+    --color-burgundy: #a6203f;
     --color-wine: #491321;
     --color-gold: #C9A96E;
 
@@ -148,6 +148,11 @@ ul {
 
 .gold-text {
     color: var(--color-gold);
+}
+
+.wine-text {
+    color: var(--color-burgundy);
+    text-shadow: 0 2px 5px rgba(81, 78, 78, 0.8);
 }
 
 .gold-line {
