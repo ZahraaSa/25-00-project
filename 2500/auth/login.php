@@ -3,14 +3,14 @@ session_start();
 
 if (isset($_SESSION['user_id'])) {
     if (($_SESSION['role'] ?? '') === 'admin') {
-        header("Location: admin/dashboard.php");
+        header("Location: ../admin/dashboard.php");
     } else {
-        header("Location: index.php");
+        header("Location: ../index.php");
     }
     exit();
 }
 
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
 $error_message = '';
 
@@ -36,9 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['role'] = $user['role'] ?? 'user';
 
             if ($_SESSION['role'] === 'admin') {
-                header("Location: admin/dashboard.php");
+                header("Location: ../admin/dashboard.php");
             } else {
-                header("Location: index.php");
+                header("Location: ../index.php");
             }
             exit();
         }
@@ -58,12 +58,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
 
     <style>
         body.login-page {
-            background-image: url("assets/images/login-bg.jpg.jpeg");
+            background-image: url("../assets/images/login-bg.jpg.jpeg");
             background-size: cover;
             background-position: center;
             color: var(--color-text);
@@ -141,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="submit" value="Login">
     </form>
 
-    <a href="signup.php">Sign up</a>
+    <a href="../signup.php">Sign up</a>
 
     <?php if ($error_message !== ''): ?>
         <p style="color: var(--color-danger);">
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
     <?php endif; ?>
 
-    <img src="assets/images/man.png" alt="Cinema Host" class="login-man">
+    <img src="../assets/images/man.png" alt="Cinema Host" class="login-man">
 
 </body>
 </html>
