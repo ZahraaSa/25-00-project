@@ -134,10 +134,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
 
-        <label>
-            <input type="checkbox" name="remember_me">
-            Remember Me for 30 days
-        </label>
 
         <input type="submit" value="Login">
     </form>
