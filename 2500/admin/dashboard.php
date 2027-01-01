@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Protect the admin page.
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     header('Location: ../auth/login.php');
     exit;
@@ -9,13 +8,11 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
 
 require_once __DIR__ . '/../config/database.php';
 
-// Dashboard numbers.
 $usersCount = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 $hallsCount = $pdo->query("SELECT COUNT(*) FROM halls")->fetchColumn();
 $bookingsCount = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
 $pendingCount = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
 
-// Latest bookings.
 $sql = "SELECT bookings.id, users.name AS user_name, halls.name AS hall_name,
                bookings.event_date, bookings.start_time, bookings.status
         FROM bookings
@@ -24,10 +21,15 @@ $sql = "SELECT bookings.id, users.name AS user_name, halls.name AS hall_name,
         ORDER BY bookings.created_at DESC
         LIMIT 5";
 $recentBookings = $pdo->query($sql)->fetchAll();
+
+$pageTitle = 'Admin Dashboard';
+$activePage = 'dashboard';
+$siteBase = '../';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>25:00 | Admin Dashboard</title>
@@ -121,55 +123,45 @@ $recentBookings = $pdo->query($sql)->fetchAll();
             .welcome h1 { font-size: 27px; }
         }
     </style>
+=======
+    <?php require __DIR__ . '/../includes/admin-head.php'; ?>
+>>>>>>> 8b54c11dbdf60631334b9c30e62769e70250f0d9
 </head>
 <body>
+<?php require __DIR__ . '/../includes/admin-header.php'; ?>
 
-<header class="admin-header">
-    <div class="container header-content">
-        <a href="dashboard.php" class="logo">25:00</a>
-        <nav class="header-links">
-            <a href="dashboard.php">Dashboard</a>
-            <a href="halls.php">Halls</a>
-            <a href="bookings.php">Bookings</a>
-            <a href="../index.php">View Website</a>
-            <a href="../auth/logout.php">Logout</a>
-        </nav>
-    </div>
-</header>
-
-<main class="container page">
-    <section class="welcome">
+<main class="container admin-page">
+    <section class="page-heading">
         <div>
             <h1>Dashboard</h1>
-            <p class="muted">Welcome back, <?= htmlspecialchars($_SESSION['name'] ?? 'Admin', ENT_QUOTES, 'UTF-8') ?>.</p>
+            <p class="admin-muted">Welcome back, <?= htmlspecialchars($_SESSION['name'] ?? 'Admin', ENT_QUOTES, 'UTF-8') ?>.</p>
         </div>
     </section>
 
-    <section class="stats">
-        <div class="stat">
+    <section class="admin-stats">
+        <article class="admin-card admin-stat">
             <p>Total Users</p>
             <strong><?= (int) $usersCount ?></strong>
-        </div>
-        <div class="stat">
+        </article>
+        <article class="admin-card admin-stat">
             <p>Total Halls</p>
             <strong><?= (int) $hallsCount ?></strong>
-        </div>
-        <div class="stat">
+        </article>
+        <article class="admin-card admin-stat">
             <p>Total Bookings</p>
             <strong><?= (int) $bookingsCount ?></strong>
-        </div>
-        <div class="stat">
+        </article>
+        <article class="admin-card admin-stat">
             <p>Pending Bookings</p>
             <strong><?= (int) $pendingCount ?></strong>
-        </div>
+        </article>
     </section>
 
-    <section class="panel">
+    <section class="admin-card">
         <h2>Recent Bookings</h2>
-
         <?php if ($recentBookings): ?>
-            <div class="table-wrap">
-                <table>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -189,7 +181,7 @@ $recentBookings = $pdo->query($sql)->fetchAll();
                                 <td><?= htmlspecialchars($booking['event_date'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars($booking['start_time'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>
-                                    <span class="status <?= htmlspecialchars($booking['status'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <span class="admin-status <?= htmlspecialchars($booking['status'], ENT_QUOTES, 'UTF-8') ?>">
                                         <?= htmlspecialchars(ucfirst($booking['status']), ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </td>
@@ -199,14 +191,11 @@ $recentBookings = $pdo->query($sql)->fetchAll();
                 </table>
             </div>
         <?php else: ?>
-            <p class="empty">There are no bookings yet.</p>
+            <p class="admin-empty">There are no bookings yet.</p>
         <?php endif; ?>
     </section>
 </main>
 
-<footer class="admin-footer">
-    &copy; 2027 25:00 Admin Dashboard
-</footer>
-
+<?php require __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

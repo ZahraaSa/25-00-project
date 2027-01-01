@@ -1,16 +1,18 @@
+<?php
+$siteBase = $siteBase ?? '';
+?>
 <footer class="site-footer" id="contact">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <a href="index.php" class="site-logo">25:00</a>
+            <a href="<?= htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8') ?>index.php" class="site-logo">25:00</a>
             <p>Beyond the Ordinary Hour.</p>
-    
         </div>
         <div class="footer-links">
             <h3>Quick Links</h3>
-            <a href="index.php">Home</a>
-            <a href="products.php">Our Halls</a>
-            <a href="index.php#about">About Us</a>
-            <a href="index.php#gallery">Gallery</a>
+            <a href="<?= htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8') ?>index.php">Home</a>
+            <a href="<?= htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8') ?>products.php">Our Halls</a>
+            <a href="<?= htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8') ?>index.php#about">About Us</a>
+            <a href="<?= htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8') ?>index.php#gallery">Gallery</a>
         </div>
         <div class="footer-contact">
             <h3>Contact</h3>

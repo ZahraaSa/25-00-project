@@ -1,0 +1,283 @@
+/* Shared admin layout */
+.admin-navbar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-navbar .navbar-inner {
+    min-height: 76px;
+}
+
+.admin-nav a[aria-current="page"] {
+    color: var(--color-gold);
+}
+
+.admin-account .nav-button {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.admin-account .nav-button:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+.admin-page {
+    min-height: 65vh;
+    padding-block: 36px 56px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.page-heading h1,
+.admin-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.muted,
+.admin-muted {
+    color: var(--color-muted);
+}
+
+.admin-card {
+    padding: 22px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.admin-stat p {
+    color: var(--color-muted);
+    margin-bottom: 8px;
+}
+
+.admin-stat strong {
+    color: var(--color-gold);
+    font-size: 30px;
+}
+
+.admin-card h2 {
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 13px 10px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table th {
+    color: var(--color-gold);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    color: var(--color-text);
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-button,
+.admin-form button,
+.admin-form .back-link {
+    display: inline-block;
+    padding: 9px 16px;
+    color: #fff;
+    background: var(--color-burgundy);
+    border: 1px solid var(--color-burgundy);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.admin-button:hover,
+.admin-form button:hover,
+.admin-form .back-link:hover {
+    color: var(--color-gold);
+}
+
+.admin-button-danger {
+    padding: 6px 10px;
+    color: var(--color-danger);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.admin-button-danger:hover {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(217, 164, 65, .12);
+    color: var(--color-warning);
+    font-size: 13px;
+}
+
+.admin-status.confirmed {
+    background: rgba(76, 175, 128, .12);
+    color: var(--color-success);
+}
+
+.admin-status.rejected,
+.admin-status.cancelled {
+    background: rgba(212, 91, 101, .12);
+    color: var(--color-danger);
+}
+
+.admin-message-success {
+    margin-bottom: 16px;
+    color: var(--color-success);
+}
+
+.admin-message-error {
+    margin-bottom: 16px;
+    color: var(--color-danger);
+}
+
+.admin-form-card {
+    max-width: 720px;
+}
+
+.admin-form label {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--color-text);
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select,
+.admin-table select {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus,
+.admin-table select:focus {
+    outline: 1px solid var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.admin-form .form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.admin-form .back-link {
+    background: transparent;
+    border-color: var(--color-border);
+}
+
+.admin-empty {
+    padding: 10px 0;
+    color: var(--color-muted);
+}
+
+@media (max-width: 850px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-navbar .navbar-inner {
+        gap: 14px;
+    }
+
+    .admin-account {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-page {
+        padding-block: 26px 40px;
+    }
+
+    .admin-navbar .navbar-inner {
+        align-items: flex-start;
+    }
+
+    .admin-nav {
+        order: 3;
+    }
+
+    .admin-account {
+        gap: 8px;
+    }
+
+    .admin-account .nav-button {
+        padding: 7px 10px;
+    }
+
+    .admin-stats {
+        gap: 10px;
+    }
+
+    .admin-card {
+        padding: 15px;
+    }
+
+    .admin-stat strong {
+        font-size: 25px;
+    }
+
+    .admin-form-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
