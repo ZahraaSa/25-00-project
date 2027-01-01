@@ -46,7 +46,9 @@ A full-stack web application built with **PHP**, **MySQL**, **HTML5**, **CSS3**,
 ├── products.php            # Halls / listings page
 ├── details.php             # Single item details page
 └── signup.php              # User registration page
+```
 
+---
 ## Installation & Setup (Local / XAMPP)
 
 1. **Clone the repository** into your XAMPP `htdocs` directory:
