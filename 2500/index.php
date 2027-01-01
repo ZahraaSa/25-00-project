@@ -33,7 +33,6 @@ $newsItems = $pdo->query(
                     <div class="slide-subtitle">Beyond the Ordinary</div>
                     <h1>25:00 Cinema</h1>
                     <p>More than a movie. An extraordinary private cinema experience made for unforgettable moments.</p>
-                    <a href="products.php" class="hero-btn">Explore Our Halls</a>
                 </div>
             </div>
 
@@ -42,7 +41,6 @@ $newsItems = $pdo->query(
                     <div class="slide-subtitle">Your Private Escape</div>
                     <h1>Feel Every Moment</h1>
                     <p>Discover a world of comfort, luxury and cinematic magic.</p>
-                    <a href="products.php" class="hero-btn">Discover More</a>
                 </div>
             </div>
 
@@ -51,7 +49,6 @@ $newsItems = $pdo->query(
                     <div class="slide-subtitle">Make It Memorable</div>
                     <h1>Your Time. Your Story.</h1>
                     <p>Celebrate special moments in your own private cinema.</p>
-                    <a href="products.php" class="hero-btn">Book Your Experience</a>
                 </div>
             </div>
 
