@@ -18,7 +18,7 @@ $siteBase = $siteBase ?? '';
             <h3>Contact</h3>
             <a href="mailto:zahorty.1@gmail.com">zahorty.1@gmail.com</a>
             <a href="tel:+963944123456">+963 944 123 456</a>
-            <p>Damascus, Syria</p>
+            <a href="https://maps.app.goo.gl/DhSa851rxK6LK1SG8" target="_blank" rel="noopener noreferrer">123 Main Street, Damascus, Syria</a>
         </div>
     </div>
     <div class="container footer-bottom">
