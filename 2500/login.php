@@ -36,9 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['role'] = $user['role'] ?? 'user';
 
             if ($_SESSION['role'] === 'admin') {
-                header("Location: /2500/admin/dashboard.php");
+                header("Location: admin/dashboard.php");
             } else {
-                header("Location: /2500/index.php");
+                header("Location: index.php");
             }
             exit();
         }
