@@ -8,7 +8,6 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
 
 require_once __DIR__ . '/../config/database.php';
 
-$usersCount = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 $hallsCount = $pdo->query("SELECT COUNT(*) FROM halls")->fetchColumn();
 $bookingsCount = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
 $pendingCount = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
@@ -43,10 +42,7 @@ $siteBase = '../';
     </section>
 
     <section class="admin-stats">
-        <article class="admin-card admin-stat">
-            <p>Total Users</p>
-            <strong><?= (int) $usersCount ?></strong>
-        </article>
+    
         <article class="admin-card admin-stat">
             <p>Total Halls</p>
             <strong><?= (int) $hallsCount ?></strong>
