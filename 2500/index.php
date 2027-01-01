@@ -149,67 +149,32 @@ session_start();
      -->
 
     <section class="news-section" id="news">
-
         <div class="container">
-
             <div class="section-heading">
-
                 <div class="section-label">What's New</div>
-
                 <h2>Latest <span class="gold-text">News</span></h2>
-
                 <p>Discover what's happening at 25:00.</p>
-
             </div>
-
             <div class="news-grid">
-
-                <article class="news-card">
-
-                    <img src="assets/images/news-1.jpg"
-                         alt="Cinema experience">
-
-                    <div class="news-info">
-                        <h3>A New Cinema Experience</h3>
-                        <p>
-                            Discover a different way to enjoy your favorite movies.
-                        </p>
-                    </div>
-
-                </article>
-
-                <article class="news-card">
-
-                    <img src="assets/images/news-2.jpg"
-                         alt="Private cinema">
-
-                    <div class="news-info">
-                        <h3>Moments Worth Celebrating</h3>
-                        <p>
-                            Make your special occasions unforgettable.
-                        </p>
-                    </div>
-
-                </article>
-
-                <article class="news-card">
-
-                    <img src="assets/images/news-3.jpg"
-                         alt="Luxury cinema hall">
-
-                    <div class="news-info">
-                        <h3>Explore Our Private Halls</h3>
-                        <p>
-                            Find the perfect space for your next experience.
-                        </p>
-                    </div>
-
-                </article>
-
+                <?php
+                require_once __DIR__ . '/config/database.php';
+                $newsItems = $pdo->query("SELECT title, content, image FROM news ORDER BY created_at DESC LIMIT 3")->fetchAll();
+                ?>
+                <?php if ($newsItems): ?>
+                    <?php foreach ($newsItems as $item): ?>
+                        <article class="news-card">
+                            <img src="<?= htmlspecialchars($item['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?>">
+                            <div class="news-info">
+                                <h3><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                                <p><?= htmlspecialchars($item['content'], ENT_QUOTES, 'UTF-8') ?></p>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No news available yet.</p>
+                <?php endif; ?>
             </div>
-
         </div>
-
     </section>
 
 
